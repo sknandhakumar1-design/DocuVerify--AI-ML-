@@ -1,0 +1,42 @@
+# ============================================================
+# DocuGuard AI - API Configuration
+# ============================================================
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+  reload: true                    # Auto-reload on code changes (dev only)
+  
+  # CORS (Cross-Origin Resource Sharing)
+  cors:
+    allow_origins: ["*"]          # Restrict in production
+    allow_methods: ["*"]
+    allow_headers: ["*"]
+  
+  # File upload limits
+  max_upload_size_mb: 10          # Maximum file size in MB
+  allowed_extensions:
+    - ".jpg"
+    - ".jpeg"
+    - ".png"
+    - ".bmp"
+    - ".tiff"
+    - ".pdf"
+  
+  # Model paths (relative to project root)
+  model_paths:
+    forgery_detector: "models/forgery_detector_best.pth"
+    expense_categorizer: "models/expense_categorizer.joblib"
+    anomaly_detector: "models/anomaly_detector.joblib"
+    tfidf_vectorizer: "models/tfidf_vectorizer.joblib"
+    anomaly_scaler: "models/anomaly_scaler.joblib"
+  
+  # Response settings
+  include_heatmap: true           # Include Grad-CAM heatmap in forgery response
+  heatmap_format: "base64"        # Options: base64, file_path
+  
+  # Rate limiting (optional)
+  rate_limit:
+    enabled: false
+    requests_per_minute: 60

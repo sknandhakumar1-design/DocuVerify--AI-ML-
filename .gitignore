@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local runtime state & databases
+data/docuverify.db
+data/*.db
+data/*.sqlite*
+*.db-journal
+*.db-wal
+*.db-shm
+data/raw/
+data/processed/
+logs/
+*.log
+outputs/
+tmp/
+*.tmp
+*.bak
+
+# Trained model weights & generated manifests (large binaries / local paths)
+models/*.pth
+models/*.pt
+models/*.joblib
+models/*.json
+models/*.png
+models/categorizer/
+models/anomaly_detector/
+models/bert_categorizer/
+models/autoencoder_detector/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

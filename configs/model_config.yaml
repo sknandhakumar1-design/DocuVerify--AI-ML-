@@ -1,0 +1,132 @@
+# ============================================================
+# DocuGuard AI - Model Configuration
+# ============================================================
+# All hyperparameters and paths are configured here.
+# Modify these values instead of hardcoding in source files.
+# ============================================================
+
+# --- Forgery Detection Module ---
+forgery_detection:
+  # Model architecture
+  backbone: "resnet50"           # Options: resnet50, resnet34, mobilenet_v2
+  pretrained: true               # Use ImageNet pretrained weights (transfer learning)
+  num_classes: 2                 # authentic vs tampered
+  freeze_backbone_layers: 6      # Freeze first N layers of backbone (for fine-tuning)
+  
+  # ELA (Error Level Analysis) settings
+  ela_quality: 90                # JPEG re-save quality (higher = subtler differences)
+  ela_scale: 10                  # Brightness enhancement multiplier
+  
+  # Training hyperparameters
+  batch_size: 32
+  epochs: 50
+  learning_rate: 0.0001          # Lower LR for fine-tuning pretrained models
+  weight_decay: 0.0001           # L2 regularization
+  scheduler: "cosine"            # Options: cosine, step, plateau
+  early_stopping_patience: 10    # Stop if val loss doesn't improve for N epochs
+  
+  # Data
+  image_size: 224                # Resize images to this size
+  train_split: 0.70
+  val_split: 0.15
+  test_split: 0.15
+  num_workers: 4                 # DataLoader workers (set to 0 on Windows if issues)
+  
+  # Data augmentation
+  augmentation:
+    horizontal_flip: true
+    vertical_flip: false
+    rotation_degrees: 10
+    color_jitter:
+      brightness: 0.2
+      contrast: 0.2
+      saturation: 0.1
+      hue: 0.05
+  
+  # Paths
+  data_dir: "data/raw/CASIA2"
+  model_save_dir: "models"
+  best_model_name: "forgery_detector_best.pth"
+
+# --- OCR Module ---
+ocr:
+  engine: "paddleocr"            # Options: paddleocr, tesseract
+  language: "en"                 # OCR language
+  fallback_engine: "tesseract"   # Fallback if primary fails
+  confidence_threshold: 0.5      # Minimum OCR confidence to keep result
+  
+  # Preprocessing
+  preprocessing:
+    deskew: true
+    denoise: true
+    denoise_method: "bilateral"  # Options: gaussian, bilateral, median
+    binarize: true
+    binarize_method: "adaptive"  # Options: otsu, adaptive
+    enhance_contrast: true
+    target_dpi: 300
+
+# --- Expense Categorization ---
+expense_categorizer:
+  model_type: "xgboost"         # Options: xgboost, random_forest, logistic_regression, distilbert
+  categories:
+    - "FOOD"
+    - "TRANSPORT"
+    - "SHOPPING"
+    - "UTILITIES"
+    - "ENTERTAINMENT"
+    - "HEALTHCARE"
+    - "EDUCATION"
+    - "RENT"
+    - "TRAVEL"
+    - "OTHER"
+  
+  # TF-IDF settings
+  tfidf:
+    max_features: 5000
+    ngram_range: [1, 2]          # Unigrams + bigrams
+    min_df: 2                    # Minimum document frequency
+  
+  # XGBoost hyperparameters
+  xgboost:
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    
+  # Model paths
+  model_path: "models/expense_categorizer.joblib"
+  vectorizer_path: "models/tfidf_vectorizer.joblib"
+
+# --- Anomaly Detection ---
+anomaly_detector:
+  model_type: "isolation_forest"  # Options: isolation_forest, autoencoder, hybrid
+  
+  # Isolation Forest
+  isolation_forest:
+    n_estimators: 200
+    contamination: 0.05          # Expected fraction of anomalies
+    max_samples: "auto"
+    random_state: 42
+  
+  # Autoencoder
+  autoencoder:
+    hidden_dims: [64, 32, 16]    # Encoder layer sizes (decoder mirrors)
+    epochs: 50
+    batch_size: 32
+    learning_rate: 0.001
+    threshold_percentile: 95     # Reconstruction error percentile for anomaly threshold
+  
+  # Feature scaling
+  scaler: "robust"               # Options: robust, standard, minmax
+                                  # RobustScaler recommended for skewed financial data
+  
+  # Model paths
+  model_path: "models/anomaly_detector.joblib"
+  scaler_path: "models/anomaly_scaler.joblib"
+
+# --- General ---
+general:
+  random_seed: 42
+  device: "auto"                 # Options: auto, cuda, cpu
+  log_level: "INFO"              # Options: DEBUG, INFO, WARNING, ERROR

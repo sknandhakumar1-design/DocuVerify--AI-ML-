@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "docuguard-ai"
+version = "1.0.0"
+description = "AI-powered document fraud detection with OCR extraction and expense anomaly analysis"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+    {name = "Sanidhyaasati"},
+]
+keywords = [
+    "machine-learning",
+    "deep-learning",
+    "document-forgery-detection",
+    "ocr",
+    "anomaly-detection",
+    "computer-vision",
+    "fastapi",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+[project.urls]
+Homepage = "https://github.com/Sanidhyaasati/DocuGuard-AI"
+Repository = "https://github.com/Sanidhyaasati/DocuGuard-AI"
+Issues = "https://github.com/Sanidhyaasati/DocuGuard-AI/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
+addopts = "-v --tb=short"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

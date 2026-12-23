@@ -1,0 +1,18 @@
+:root {
+  --dv-bg-canvas: #f4f5f7;
+  --dv-bg-surface: #ffffff;
+  --dv-bg-rail: #0b1220;
+  --dv-border-subtle: #e2e6ec;
+  --dv-border-strong: #cbd2dc;
+  --dv-accent: #0f766e;
+  --dv-accent-hover: #115e59;
+  --dv-accent-soft: #f0fdfa;
+  --dv-ink-primary: #0f172a;
+  --dv-ink-secondary: #475569;
+  --dv-ink-tertiary: #64748b;
+  --dv-ok: #047857;
+  --dv-warn: #b45309;
+  --dv-danger: #be123c;
+  --dv-radius-panel: 0.625rem;
+  --dv-radius-control: 0.5rem;
+}
